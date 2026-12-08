@@ -59,7 +59,16 @@ WASD moves; sprint drains stamina 100 → 74; full-power shot from close **score
 - **Push has no git credential on this VM**: pushed via `push-existing.py` (Git Data API, connector surrogate) — dry-run first (ALL SHAs reproduce), live push verified per-SHA; main + master → 22dcd212. Plain `git push` fails (no username/device).
 - **No local master branch existed** (only main cloned): created `master` from `main` before pushing, so both refs point at the same head.
 
-## BUNDLE PENDING — resume steps for the coordinator
+## Bundle — COMPLETE (coordinator, 8 Dec ~14:28 WIB)
+
+- `dev/transcripts-soccer.tar.gz`, **461,127 B**, sha256 `c0e47a59ccd31b10ed6bc1353a7750085aa22969ea7ee222bdf8405f7440dbde`.
+- Usage file: `dev/muse-usage.jsonl` — 1 row (builder session e0662df8, ipnext/avocado-5.17-v2, input 12,181,257, output 73,552) — same 1-row pattern as v3/v4/v5, which passed.
+- Prompt file: `dev/prompt-file.txt` (46,291 B, copy of the v6 brief) — passed with `--prompt-file` + `--prompt-origin scheduled` (v5 pattern; kit 157 accepts it).
+- Bundle auto-discovered 3 sessions (builder e0662df8, 95 turns, 355 lines + coordinator 09267bbe + parent a3c004d0); usage rows cover only the builder — warning only, same pattern as v4/v5. Repo was dirty at bundle time (dev/muse-usage.jsonl + dev/prompt-file.txt uncommitted) — recorded as repo.dirty, harmless; the submit commit is unaffected.
+- **Kit check with transcripts (fresh kit 157, commit 22dcd212): 16 passed, 0 failed, 7 skipped, 3 checked at submission.** `thinking_reproduces` **99.2%** (1637/1650 authored, 0 pasted, 0 copied, entrypoint main.ts 17 authored lines); `thinking_revised` passes (game/src/shots.js from 7 messages); `thinking_turns` 94; `thinking_fresh` is a SKIP/note only (0% — the coordinator ran init before spawning the builder, so the builder session never shows the anchor line; the entry is NOT rejected and its reward, if it places, is paid as any other — same note as v4/v5).
+- Submit `--commit 22dcd2121539e4a0ad5298bc38c9eb3a4f6f1468` (game commit; head is the docs-only handoff commit on top). Anchor wallet `BJ7NWfrJ19RVtsJ89GScVVX4vGr9EvJb2QwFUSPDwTit` must be an entry wallet at submit time. Do NOT submit from the PC.
+
+## BUNDLE PENDING — resume steps for the coordinator (DONE, see above)
 
 - Builder session/agent: `e0662df8-e0cb-4580-9a03-393c29dcdb92`, model **ipnext/avocado-5.17-v2** (verified live from `agent.agents`; the runtime label "Muse Spark 1.3" is wrong — DB record supersedes it).
 - Usage rows write only when this turn ends. Do NOT fake a bundle.
